@@ -15,8 +15,9 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#0b0a0b;overflow:hidden;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-body{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+html,body{margin:0;height:100%;background:#0b0a0b;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center}
+@media (min-width:600px){body{align-items:center}}
 #frame{position:relative;width:calc(390px * var(--s,1));height:calc(844px * var(--s,1));overflow:hidden}
 #phone{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;transform:scale(var(--s,1))}
 @media (min-width:600px){#frame{border-radius:44px;box-shadow:0 0 0 10px #1d1a1d,0 30px 80px rgba(0,0,0,.6)}}
@@ -29,6 +30,7 @@ button{cursor:pointer}
 .disp,.hdr h1{font-family:Sora,sans-serif}
 .pulse{animation:pulse 2.4s ease-out infinite}
 .lst>*{flex-shrink:0}
+.lst{touch-action:pan-y}
 @keyframes pa{to{stroke-dashoffset:0}}
 @keyframes pb{to{stroke-dashoffset:0}}
 .pa,.pb{stroke-dasharray:1;stroke-dashoffset:1;animation:pa .8s linear forwards}
@@ -55,13 +57,18 @@ input[type=range]{width:100%;height:30px;margin:0}
 <div id="frame"><div id="phone"></div></div>
 <script>
 (function(){
-  function fit(){
-    var w=window.innerWidth,h=window.innerHeight,desk=w>=600;
-    var s=Math.min((desk?w-80:w)/390,(desk?h-80:h)/844);
-    if(desk)s=Math.min(s,1);
+  // On phones the scale only follows the WIDTH: the browser toolbar showing/hiding changes the
+  // height while dragging, and rescaling then made the whole app jump.
+  var lastW=0,lastS=1;
+  function fit(force){
+    var w=window.innerWidth,h=window.innerHeight,desk=w>=600,s;
+    if(desk){s=Math.min(1,(w-80)/390,(h-80)/844);}
+    else{ if(!force&&w===lastW)return; s=Math.min(w/390,h/844); }
+    lastW=w;lastS=s;
     document.documentElement.style.setProperty('--s',s);
   }
-  fit();window.addEventListener('resize',fit);
+  fit(true);window.addEventListener('resize',function(){fit(false);});
+  window.addEventListener('orientationchange',function(){setTimeout(function(){fit(true);},300);});
 })();
 </script>
 <script src="app.js"></script>
