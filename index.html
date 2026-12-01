@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#121012">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Smart Home">
+<meta name="description" content="Smart Home – sterowanie domem jednym gestem kciuka.">
+<title>Smart Home</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0b0a0b;overflow:hidden;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#frame{position:relative;width:calc(390px * var(--s,1));height:calc(844px * var(--s,1));overflow:hidden}
+#phone{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;transform:scale(var(--s,1))}
+@media (min-width:600px){#frame{border-radius:44px;box-shadow:0 0 0 10px #1d1a1d,0 30px 80px rgba(0,0,0,.6)}}
+
+body{margin:0}
+button,select,input{font-family:inherit}
+button{cursor:pointer}
+.scr{position:absolute;inset:0;box-sizing:border-box;padding:18px 18px 26px;display:flex;flex-direction:column;gap:10px;color:#F2F3F5}
+.glass{background:rgba(22,20,22,.58);border:1px solid rgba(255,255,255,.10);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.disp,.hdr h1{font-family:Sora,sans-serif}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+.hdr{display:flex;align-items:center;gap:6px;min-height:48px}
+.hdr h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px}
+.back{width:44px;height:44px;flex:none;border:1px solid rgba(255,255,255,.10);border-radius:14px;background:rgba(24,22,25,.66);color:#F2F3F5;display:flex;align-items:center;justify-content:center;padding:0}
+.row{width:100%;min-height:60px;box-sizing:border-box;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:rgba(24,22,25,.66);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#F2F3F5;text-align:left;padding:10px 14px;font-size:16px;display:flex;align-items:center;gap:12px}
+.ico{width:40px;height:40px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.bp{width:100%;min-height:54px;border:0;border-radius:16px;background:#F7B538;color:#1A1405;font-size:16px;font-weight:700}
+.bs{width:100%;min-height:50px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(24,22,25,.66);color:#F2F3F5;font-size:15px;font-weight:600}
+.lbl{font-size:13px;color:#A3A9B6;margin:0;line-height:1.4}
+.in{height:52px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(24,22,25,.72);padding:0 16px;font-size:16px;color:#F2F3F5;box-sizing:border-box;width:100%}
+.sw{position:relative;flex:none;width:52px;height:32px;border:0;border-radius:16px;padding:0}
+.sw span{position:absolute;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+input[type=range]{width:100%;height:30px;margin:0}
+
+</style>
+</head>
+<body>
+<div id="frame"><div id="phone"></div></div>
+<script>
+(function(){
+  function fit(){
+    var w=window.innerWidth,h=window.innerHeight,desk=w>=600;
+    var s=Math.min((desk?w-80:w)/390,(desk?h-80:h)/844);
+    if(desk)s=Math.min(s,1);
+    document.documentElement.style.setProperty('--s',s);
+  }
+  fit();window.addEventListener('resize',fit);
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>
