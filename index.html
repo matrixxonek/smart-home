@@ -28,6 +28,12 @@ button{cursor:pointer}
 .glass{background:rgba(22,20,22,.58);border:1px solid rgba(255,255,255,.10);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
 .disp,.hdr h1{font-family:Sora,sans-serif}
 .pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pa{to{stroke-dashoffset:0}}
+@keyframes pb{to{stroke-dashoffset:0}}
+.pa,.pb{stroke-dasharray:1;stroke-dashoffset:1;animation:pa .8s linear forwards}
+.pb{animation-name:pb}
+.pop{animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.86);opacity:0}}
 @keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.45);opacity:0}}
 .hdr{display:flex;align-items:center;gap:6px;min-height:48px}
 .hdr h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px}
